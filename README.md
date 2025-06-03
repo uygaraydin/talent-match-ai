@@ -1,4 +1,4 @@
-# 📝 CV vs İş İlanı Değerlendirme Projesi
+# 📝 CV Değerlendirme Projesi
 
 Bu proje, bir adayın CV'sini belirli bir iş ilanına karşı değerlendiren ve uygunluk analizi yapan bir yapay zeka uygulamasıdır.
 
