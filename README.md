@@ -16,11 +16,17 @@ An AI-powered CV evaluation system that analyzes candidate suitability for job p
 
 ![Demo Video](./demo.gif)
 
-*Click to watch how the CV evaluation system works*
-
 ## Installation
 
-1. **Clone and install dependencies:**
+**Option 1: Using pipenv (recommended)**
+
+```bash
+git clone https://github.com/uygaraydin/talent-match-ai.git
+cd talent-match-ai
+pipenv install
+```
+
+**Option 2: Using pip**
 
 ```bash
 git clone https://github.com/uygaraydin/talent-match-ai.git
@@ -28,7 +34,9 @@ cd talent-match-ai
 pip install -r requirements.txt
 ```
 
-2. **Set up environment variables:** Create a `.env` file:
+## Environment Setup
+
+Create a `.env` file in the project root:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
@@ -36,23 +44,32 @@ SCRAPIN_API_KEY=your_scrapin_api_key
 LANGCHAIN_API_KEY=your_langchain_api_key
 ```
 
-3. **Get your API keys:**
-   * **OpenAI API**: https://platform.openai.com/
-   * **Scrapin.io API**: https://scrapin.io/ (for LinkedIn job scraping)
-   * **LangChain API**: https://smith.langchain.com/ (optional, for tracing)
+### Get your API keys:
+* **OpenAI API**: https://platform.openai.com/
+* **Scrapin.io API**: https://scrapin.io/ (for LinkedIn job scraping)
+* **LangChain API**: https://smith.langchain.com/ (optional, for tracing)
 
 ## Usage
 
-1. **Start the application:**
+**If using pipenv:**
 
 ```bash
 pipenv shell
 streamlit run app.py
 ```
 
-2. **Open your browser** and go to `http://localhost:8501`
-3. **Upload a PDF CV** and **enter a LinkedIn job URL**
-4. **Click "Analiz Yap"** to get comprehensive evaluation
+**If using pip:**
+
+```bash
+streamlit run app.py
+```
+
+Then open your browser and go to `http://localhost:8501`
+
+### How to use:
+1. **Upload a PDF CV** using the file uploader
+2. **Enter a LinkedIn job URL** in the text input
+3. **Click "Analiz Yap"** to get comprehensive evaluation
 
 ## How It Works
 
@@ -74,7 +91,7 @@ The system follows this workflow:
 ├── models/
 │   └── output_parser.py # Pydantic data models for structured output
 ├── Pipfile              # Pipenv dependencies
-├── requirements.txt     # Alternative pip requirements
+├── requirements.txt     # Pip dependencies
 ├── .env                 # Environment variables (you create this)
 ├── .gitignore          # Git ignore file
 └── README.md           # This file
@@ -95,3 +112,5 @@ pdfplumber==0.11.7
 ## Contributing
 
 Feel free to submit issues and pull requests to improve the application!
+
+
