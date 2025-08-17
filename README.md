@@ -1,62 +1,91 @@
-# 📝 CV vs İş İlanı Değerlendirme Projesi
+**🎯 TalentMatch AI**
+An AI-powered CV evaluation system that analyzes candidate suitability for job positions using advanced language models and provides comprehensive HR assessments.
 
-Bu proje, bir adayın CV'sini belirli bir iş ilanına karşı değerlendiren ve uygunluk analizi yapan bir yapay zeka uygulamasıdır.
+**Features**
+* AI-powered CV analysis using OpenAI GPT-4
+* Smart job-candidate compatibility analysis with LinkedIn integration
+* PDF text extraction and processing
+* Comprehensive evaluation with 0-10 scoring system
+* Detailed feedback on strengths and weaknesses
+* Clean and professional Streamlit interface
+* Turkish language support for evaluations
 
-## 🎯 Proje Amacı
+**🎬 Demo**
 
-Proje, iş arayan adayların CV'lerini belirli bir iş ilanına karşı değerlendirerek:
-- Adayın pozisyona uygunluk puanını (10 üzerinden) hesaplar
-- Adayın güçlü yönlerini belirler
-- Adayın eksik veya geliştirilmesi gereken yönlerini tespit eder
-- Genel bir değerlendirme özeti sunar
+![Demo Video](./demo.gif)
 
-## 🛠️ Kullanılan Teknolojiler
+*Click to watch how the CV evaluation system works*
 
-- Python (Ana programlama dili)
-- LangChain (Yapay zeka işlemleri ve prompt yönetimi)
-- OpenAI (CV ve iş ilanı analizi)
-- ScrapIn.Io (LinkedIn iş ilanlarını otomatik çekme)
-- PDFPlumberLoader (CV'lerin PDF'den metne dönüştürülmesi)
-- Pydantic (Veri modelleme ve doğrulama)
+**Installation**
+1. **Clone and install dependencies:**
 
-## 📋 Gereksinimler
+```
+git clone https://github.com/uygaraydin/talent-match-ai.git
+cd talent-match-ai
+pip install -r requirements.txt
+```
 
-1. Python kurulumu
-2. OpenAI API anahtarı
-3. LangChain API anahtarı
-4. ScrapIn.Io API anahtarı
+2. **Set up environment variables:** Create a `.env` file:
 
-## 🔄 Veri İşleme Fonksiyonları
+```
+OPENAI_API_KEY=your_openai_api_key
+SCRAPIN_API_KEY=your_scrapin_api_key
+LANGCHAIN_API_KEY=your_langchain_api_key
+```
 
-### CV İşleme (`func/cv.py`)
-- PDF formatındaki CV'leri metne dönüştürür
-- Türkçe karakterleri koruyarak metni temizler
-- Metni analiz için uygun formata getirir
+3. **Get your API keys:**
+   * **OpenAI API**: https://platform.openai.com/
+   * **Scrapin.io API**: https://scrapin.io/ (for LinkedIn job scraping)
+   * **LangChain API**: https://smith.langchain.com/ (optional, for tracing)
 
-### LinkedIn İş İlanı Çekme (`func/linkedin.py`)
-- LinkedIn iş ilanlarını otomatik olarak çeker
-- İş başlığı, şirket adı, iş tanımı ve deneyim seviyesi bilgilerini toplar
-- ScrapIn.Io API'si üzerinden veri çekme işlemini gerçekleştirir
+**Usage**
+1. **Start the application:**
 
-## 📊 Veri Modelleri
+```
+pipenv shell
+streamlit run app.py
+```
 
-### CV Değerlendirme Modeli (`models/output_parser.py`)
-- Değerlendirme sonuçlarını yapılandırılmış formatta tutar
-- İçerir:
-  - Uygunluk skoru (0-10 arası)
-  - Güçlü yönler listesi
-  - Zayıf yönler listesi
-  - Genel değerlendirme özeti
-- Pydantic ile veri doğrulama ve dönüştürme işlemlerini yönetir
+2. **Open your browser** and go to `http://localhost:8501`
+3. **Upload a PDF CV** and **enter a LinkedIn job URL**
+4. **Click "Analiz Yap"** to get comprehensive evaluation
 
-## ⚡ Değerlendirme Zinciri
+**How It Works**
+The system follows this workflow:
+1. Extracts text content from uploaded PDF CV
+2. Scrapes job details from LinkedIn posting URL
+3. Uses GPT-4 to evaluate candidate-job compatibility
+4. Provides detailed evaluation with scoring and recommendations
 
-### CV Değerlendirme Zinciri (`chain/chain.py`)
-- CV ve iş ilanı verilerini birleştirir
-- GPT-4 modelini kullanarak değerlendirme yapar
-- Değerlendirme süreci:
-  1. CV ve iş ilanı metinlerini hazırlar
-  2. İşe alım uzmanı rolünde GPT-4'ü kullanır
-  3. Detaylı analiz ve puanlama yapar
-  4. Sonuçları yapılandırılmış formatta döndürür
-- Tüm değerlendirmeler Türkçe olarak yapılır 
+**Project Structure**
+
+```
+├── app.py                # Streamlit web interface
+├── chain/
+│   └── chain.py         # AI evaluation logic with LangChain
+├── func/
+│   ├── cv_loader.py     # PDF text extraction utilities
+│   └── linkedin_scrap.py # LinkedIn job scraping functions
+├── models/
+│   └── output_parser.py # Pydantic data models for structured output
+├── Pipfile              # Pipenv dependencies
+├── requirements.txt     # Alternative pip requirements
+├── .env                 # Environment variables (you create this)
+├── .gitignore          # Git ignore file
+└── README.md           # This file
+```
+
+**Dependencies**
+
+```
+streamlit==1.48.1
+langchain-openai==0.3.30
+langchain-core==0.3.74
+langchain-community==0.3.27
+python-dotenv==1.1.1
+requests==2.32.4
+pdfplumber==0.11.7
+```
+
+**Contributing**
+Feel free to submit issues and pull requests to improve the application!
