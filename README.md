@@ -1,7 +1,9 @@
-**🎯 TalentMatch AI**
+# 🎯 TalentMatch AI
+
 An AI-powered CV evaluation system that analyzes candidate suitability for job positions using advanced language models and provides comprehensive HR assessments.
 
-**Features**
+## Features
+
 * AI-powered CV analysis using OpenAI GPT-4
 * Smart job-candidate compatibility analysis with LinkedIn integration
 * PDF text extraction and processing
@@ -10,16 +12,17 @@ An AI-powered CV evaluation system that analyzes candidate suitability for job p
 * Clean and professional Streamlit interface
 * Turkish language support for evaluations
 
-**🎬 Demo**
+## 🎬 Demo
 
 ![Demo Video](./demo.gif)
 
 *Click to watch how the CV evaluation system works*
 
-**Installation**
+## Installation
+
 1. **Clone and install dependencies:**
 
-```
+```bash
 git clone https://github.com/uygaraydin/talent-match-ai.git
 cd talent-match-ai
 pip install -r requirements.txt
@@ -27,7 +30,7 @@ pip install -r requirements.txt
 
 2. **Set up environment variables:** Create a `.env` file:
 
-```
+```env
 OPENAI_API_KEY=your_openai_api_key
 SCRAPIN_API_KEY=your_scrapin_api_key
 LANGCHAIN_API_KEY=your_langchain_api_key
@@ -38,10 +41,11 @@ LANGCHAIN_API_KEY=your_langchain_api_key
    * **Scrapin.io API**: https://scrapin.io/ (for LinkedIn job scraping)
    * **LangChain API**: https://smith.langchain.com/ (optional, for tracing)
 
-**Usage**
+## Usage
+
 1. **Start the application:**
 
-```
+```bash
 pipenv shell
 streamlit run app.py
 ```
@@ -50,14 +54,15 @@ streamlit run app.py
 3. **Upload a PDF CV** and **enter a LinkedIn job URL**
 4. **Click "Analiz Yap"** to get comprehensive evaluation
 
-**How It Works**
+## How It Works
+
 The system follows this workflow:
 1. Extracts text content from uploaded PDF CV
 2. Scrapes job details from LinkedIn posting URL
 3. Uses GPT-4 to evaluate candidate-job compatibility
 4. Provides detailed evaluation with scoring and recommendations
 
-**Project Structure**
+## Project Structure
 
 ```
 ├── app.py                # Streamlit web interface
@@ -75,9 +80,9 @@ The system follows this workflow:
 └── README.md           # This file
 ```
 
-**Dependencies**
+## Dependencies
 
-```
+```txt
 streamlit==1.48.1
 langchain-openai==0.3.30
 langchain-core==0.3.74
@@ -87,5 +92,6 @@ requests==2.32.4
 pdfplumber==0.11.7
 ```
 
-**Contributing**
+## Contributing
+
 Feel free to submit issues and pull requests to improve the application!
